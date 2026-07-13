@@ -1,0 +1,47 @@
+<header class="py-4 shadow-sm encabezado">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h1 class="fw-bold mb-1">CitaControl</h1>
+        <p class="mb-0">Sistema Angular de registro, control y seguimiento de pacientes</p>
+      </div>
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        @if (usuario()) {
+          <div class="text-end">
+            <strong>{{ usuario()?.nombre }}</strong><br>
+            <small class="badge text-bg-light">{{ usuario()?.rol }}</small>
+          </div>
+        }
+        <button class="btn btn-danger" (click)="cerrarSesion()">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+  <nav class="card shadow-sm mb-4">
+    <div class="card-body">
+      <ul class="nav nav-pills nav-fill gap-2">
+        <li class="nav-item"><a class="nav-link" [routerLink]="rutaInicio()" routerLinkActive="active">Mi panel</a></li>
+
+        @if (tieneRol(['RECEPCION', 'ADMIN'])) {
+          <li class="nav-item"><a class="nav-link" routerLink="/recepcion" routerLinkActive="active">Recepción</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/formulario/nuevo" routerLinkActive="active">Registrar paciente</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/buscar" routerLinkActive="active">Buscar pacientes</a></li>
+        }
+
+        @if (tieneRol(['MEDICO', 'ADMIN'])) {
+          <li class="nav-item"><a class="nav-link" routerLink="/medico" routerLinkActive="active">Médico</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/historial" routerLinkActive="active">Historial</a></li>
+        }
+
+        @if (tieneRol(['ADMIN'])) {
+          <li class="nav-item"><a class="nav-link" routerLink="/admin" routerLinkActive="active">Administrador</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/reportes" routerLinkActive="active">Reportes</a></li>
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <router-outlet />
+</main>

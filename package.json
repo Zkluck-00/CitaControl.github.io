@@ -1,0 +1,11 @@
+{
+  "name": "citacontrol-fullstack",
+  "version": "4.0.0",
+  "description": "Proyecto CitaControl separado en frontend Angular y backend Express con PostgreSQL.",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "backend": "npm run dev --prefix backend",
+    "frontend": "npm start --prefix frontend"
+  }
+}

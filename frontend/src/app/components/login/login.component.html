@@ -1,0 +1,56 @@
+<section class="login-page d-flex align-items-center justify-content-center py-5">
+  <div class="container">
+    <div class="row justify-content-center g-4">
+      <div class="col-lg-5">
+        <div class="card login-card shadow-lg mx-auto">
+          <div class="card-body p-4">
+            <h1 class="fw-bold text-center mb-2">CitaControl</h1>
+            <p class="text-muted text-center mb-4">Acceso por roles al sistema de registro, control y seguimiento de pacientes</p>
+
+            <form (ngSubmit)="ingresar()" #formLogin="ngForm">
+              <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input class="form-control" name="usuario" [(ngModel)]="usuario" required autocomplete="username" placeholder="admin, recepcion o medico">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input class="form-control" name="clave" [(ngModel)]="clave" type="password" required autocomplete="current-password" placeholder="Ingrese su contraseña">
+              </div>
+
+              @if (mensaje) {
+                <div class="alert alert-danger py-2">{{ mensaje }}</div>
+              }
+
+              <button class="btn btn-primary w-100" [disabled]="formLogin.invalid || cargando">
+                {{ cargando ? 'Validando...' : 'Ingresar' }}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold">Credenciales únicas por rol</h2>
+            <p class="text-muted">Cada usuario entra a un panel diferente según su rol.</p>
+
+            @for (credencial of credencialesDemo; track credencial.usuario) {
+              <div class="credencial-demo border rounded-3 p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <strong>{{ credencial.rol }}</strong>
+                    <p class="text-muted mb-1 small">{{ credencial.descripcion }}</p>
+                    <code>{{ credencial.usuario }}</code> / <code>{{ credencial.clave }}</code>
+                  </div>
+                  <button class="btn btn-sm btn-outline-primary" type="button" (click)="usarCredencial(credencial.usuario, credencial.clave)">Usar</button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

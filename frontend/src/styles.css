@@ -1,0 +1,70 @@
+:root {
+  --azul: #1f4d8f;
+  --azul-oscuro: #15345f;
+  --fondo: #f4f7fb;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--fondo);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.encabezado {
+  background: linear-gradient(135deg, var(--azul), var(--azul-oscuro));
+  color: #ffffff;
+}
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eaf2ff, #ffffff);
+}
+
+.login-card {
+  width: min(420px, 92vw);
+  border: 0;
+  border-radius: 18px;
+}
+
+.card {
+  border: 0;
+  border-radius: 16px;
+}
+
+.resumen-card {
+  border-left: 5px solid var(--azul);
+}
+
+.resumen-card h3 {
+  color: var(--azul-oscuro);
+  font-weight: 800;
+}
+
+.subtitulo-form {
+  color: var(--azul-oscuro);
+  font-weight: 700;
+  border-bottom: 2px solid #e5edf8;
+  padding-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+
+.nav-pills .nav-link {
+  color: var(--azul-oscuro);
+  font-weight: 600;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--azul);
+}
+
+table th {
+  color: var(--azul-oscuro);
+}
+
+.credencial-demo {
+  background: #f8fbff;
+}
+
+.badge {
+  letter-spacing: 0.02em;
+}

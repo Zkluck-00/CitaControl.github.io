@@ -1,0 +1,59 @@
+<section class="card shadow-sm mb-4">
+  <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h2 class="h4 mb-1">Panel de Recepción</h2>
+      <p class="text-muted mb-0">Rol encargado del registro, validación, búsqueda y actualización inicial de pacientes.</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/formulario/nuevo">Registrar paciente</a>
+  </div>
+</section>
+
+@if (mensaje) { <div class="alert alert-warning">{{ mensaje }}</div> }
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card resumen-card shadow-sm"><div class="card-body"><span class="text-muted">Pacientes registrados</span><h3>{{ resumen().total }}</h3></div></div></div>
+  <div class="col-md-4"><div class="card resumen-card shadow-sm"><div class="card-body"><span class="text-muted">Citas pendientes</span><h3>{{ resumen().pendientes }}</h3></div></div></div>
+  <div class="col-md-4"><div class="card resumen-card shadow-sm"><div class="card-body"><span class="text-muted">Prioridad urgente</span><h3>{{ resumen().urgentes }}</h3></div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h3 class="h5">Acciones de recepción</h3>
+        <div class="d-grid gap-2">
+          <a class="btn btn-outline-primary" routerLink="/formulario/nuevo">Nuevo registro</a>
+          <a class="btn btn-outline-primary" routerLink="/buscar">Buscar o editar paciente</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h3 class="h5">Pendientes recientes</h3>
+        @if (pendientes().length === 0) {
+          <p class="text-muted mb-0">No hay citas pendientes.</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead><tr><th>Paciente</th><th>DNI</th><th>Especialidad</th><th>Fecha</th><th>Prioridad</th></tr></thead>
+              <tbody>
+                @for (registro of pendientes(); track registro.id) {
+                  <tr>
+                    <td>{{ registro.paciente.nombre }}</td>
+                    <td>{{ registro.paciente.dni }}</td>
+                    <td>{{ registro.especialidad }}</td>
+                    <td>{{ registro.fecha }} {{ registro.hora }}</td>
+                    <td><span class="badge text-bg-secondary">{{ registro.prioridad }}</span></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

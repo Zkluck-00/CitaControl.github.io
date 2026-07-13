@@ -1,0 +1,55 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <h2 class="h4 mb-1">Historial de pacientes</h2>
+        <p class="text-muted mb-0">Listado general consumido desde la API REST.</p>
+      </div>
+      @if (esAdmin()) {
+        <a class="btn btn-primary" routerLink="/formulario/nuevo">Nuevo paciente</a>
+      }
+    </div>
+
+    @if (mensaje) {<div class="alert alert-warning mt-3">{{ mensaje }}</div>}
+
+    @if (registros().length === 0) {
+      <div class="alert alert-info mt-3">No existen registros guardados.</div>
+    } @else {
+      <div class="table-responsive mt-3">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Paciente</th><th>DNI</th><th>Contacto</th><th>Especialidad</th><th>Médico</th><th>Fecha</th><th>Prioridad</th><th>Estado</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (registro of registros(); track registro.id) {
+              <tr>
+                <td><strong>{{ registro.paciente.nombre }}</strong><br><small>{{ registro.paciente.correo }}</small></td>
+                <td>{{ registro.paciente.dni }}</td>
+                <td>{{ registro.paciente.telefono }}</td>
+                <td>{{ registro.especialidad }}</td>
+                <td>{{ registro.medico }}</td>
+                <td>{{ registro.fecha }}<br><small>{{ registro.hora }}</small></td>
+                <td><span class="badge" [class.text-bg-danger]="registro.prioridad === 'Urgente'" [class.text-bg-info]="registro.prioridad === 'Preferente'" [class.text-bg-success]="registro.prioridad === 'Normal'">{{ registro.prioridad }}</span></td>
+                <td><span class="badge text-bg-secondary">{{ registro.estado }}</span></td>
+                <td>
+                  <div class="d-flex flex-wrap gap-1">
+                    @if (puedeAtender()) {
+                      <button class="btn btn-sm btn-outline-primary" (click)="cambiarEstado(registro.id, 'En atención')">En atención</button>
+                      <button class="btn btn-sm btn-outline-success" (click)="cambiarEstado(registro.id, 'Atendida')">Atendida</button>
+                    }
+                    @if (esAdmin()) {
+                      <a class="btn btn-sm btn-outline-primary" [routerLink]="['/formulario', registro.id]">Editar</a>
+                      <button class="btn btn-sm btn-outline-danger" (click)="eliminar(registro.id)">Eliminar</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

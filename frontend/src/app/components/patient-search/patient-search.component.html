@@ -1,0 +1,38 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    @if (mensaje) {<div class="alert alert-warning">{{ mensaje }}</div>}
+    <h2 class="h4">Búsqueda avanzada</h2>
+    <p class="text-muted">Filtre por nombre, DNI, correo, especialidad, médico, motivo o estado.</p>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-8"><input class="form-control" [(ngModel)]="termino" placeholder="Buscar paciente, DNI, médico o especialidad"></div>
+      <div class="col-md-4">
+        <select class="form-select" [(ngModel)]="estado">
+          <option value="">Todos los estados</option>
+          <option>Pendiente</option><option>Confirmada</option><option>En atención</option><option>Atendida</option><option>Cancelada</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead><tr><th>Paciente</th><th>DNI</th><th>Especialidad</th><th>Seguro</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr></thead>
+        <tbody>
+          @for (registro of registros() | filterPatients: termino : estado; track registro.id) {
+            <tr>
+              <td>{{ registro.paciente.nombre }}</td>
+              <td>{{ registro.paciente.dni }}</td>
+              <td>{{ registro.especialidad }}</td>
+              <td>{{ registro.paciente.seguro }}</td>
+              <td>{{ registro.fecha }} {{ registro.hora }}</td>
+              <td><span class="badge text-bg-secondary">{{ registro.estado }}</span></td>
+              <td><a class="btn btn-sm btn-outline-primary" [routerLink]="['/formulario', registro.id]">Editar</a></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="text-center text-muted">No se encontraron resultados.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

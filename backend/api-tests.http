@@ -1,0 +1,111 @@
+### Salud API
+GET http://localhost:3000/api/salud
+
+### Login Administrador
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "admin",
+  "clave": "Admin123"
+}
+
+### Login Recepción
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "recepcion",
+  "clave": "Recep123"
+}
+
+### Login Médico
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "medico",
+  "clave": "Medico123"
+}
+
+### Listar usuarios públicos de demostración
+GET http://localhost:3000/api/auth/usuarios
+
+### Listar pacientes
+GET http://localhost:3000/api/pacientes
+
+### Buscar pacientes por texto
+GET http://localhost:3000/api/pacientes?q=medicina
+
+### Obtener paciente por ID
+GET http://localhost:3000/api/pacientes/1
+
+### Crear paciente
+POST http://localhost:3000/api/pacientes
+Content-Type: application/json
+
+{
+  "paciente": {
+    "nombre": "Juan Perez Rojas",
+    "dni": "12345678",
+    "edad": 30,
+    "genero": "Masculino",
+    "telefono": "987654321",
+    "correo": "juan.perez@gmail.com",
+    "tipoSangre": "O+",
+    "seguro": "SIS",
+    "alergias": "Ninguna",
+    "antecedentes": "Ninguno",
+    "contactoEmergencia": "Maria Rojas",
+    "telefonoEmergencia": "912345678"
+  },
+  "especialidad": "Medicina General",
+  "medico": "Dra. Ana Salazar",
+  "fecha": "2026-12-20",
+  "hora": "09:30",
+  "prioridad": "Normal",
+  "estado": "Pendiente",
+  "motivo": "Dolor de cabeza persistente desde hace dos dias"
+}
+
+### Actualizar paciente
+PUT http://localhost:3000/api/pacientes/1
+Content-Type: application/json
+
+{
+  "paciente": {
+    "nombre": "Juan Perez Rojas",
+    "dni": "12345678",
+    "edad": 31,
+    "genero": "Masculino",
+    "telefono": "987654321",
+    "correo": "juan.perez@gmail.com",
+    "tipoSangre": "O+",
+    "seguro": "SIS",
+    "alergias": "Ninguna",
+    "antecedentes": "Ninguno",
+    "contactoEmergencia": "Maria Rojas",
+    "telefonoEmergencia": "912345678"
+  },
+  "especialidad": "Medicina General",
+  "medico": "Dra. Ana Salazar",
+  "fecha": "2026-12-20",
+  "hora": "10:30",
+  "prioridad": "Preferente",
+  "estado": "Confirmada",
+  "motivo": "Control medico general y seguimiento de sintomas"
+}
+
+### Cambiar estado
+PATCH http://localhost:3000/api/pacientes/1/estado
+Content-Type: application/json
+
+{
+  "estado": "En atención"
+}
+
+### Eliminar paciente
+DELETE http://localhost:3000/api/pacientes/1
+
+### Reporte resumen
+GET http://localhost:3000/api/reportes/resumen

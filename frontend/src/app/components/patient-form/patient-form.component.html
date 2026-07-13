@@ -1,0 +1,143 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h4">{{ idEdicion ? 'Editar paciente' : 'Registrar paciente' }}</h2>
+    <p class="text-muted">Formulario Angular con validaciones, eventos, expresiones regulares y consumo de API REST con Express.</p>
+
+    @if (mensaje) {
+      <div class="alert alert-warning">{{ mensaje }}</div>
+    }
+
+    <form (ngSubmit)="guardar()" #formPaciente="ngForm" novalidate autocomplete="off">
+      <h5 class="subtitulo-form">Datos personales</h5>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <label class="form-label">Nombre completo</label>
+          <input class="form-control" name="nombre" [(ngModel)]="form.nombre" (input)="sanitizarCampo('nombre', $any($event.target).value)" required [maxlength]="limites.nombre" placeholder="Ej. Juan Pérez Rojas">
+          @if (errores['nombre']) { <small class="text-danger">{{ errores['nombre'] }}</small> }
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">DNI</label>
+          <input class="form-control" name="dni" [(ngModel)]="form.dni" (input)="sanitizarCampo('dni', $any($event.target).value)" required [maxlength]="limites.dni" inputmode="numeric" pattern="[0-9]{8}" placeholder="8 dígitos">
+          @if (errores['dni']) { <small class="text-danger">{{ errores['dni'] }}</small> }
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Edad</label>
+          <input type="text" class="form-control" name="edad" [(ngModel)]="form.edad" (input)="sanitizarCampo('edad', $any($event.target).value)" required [maxlength]="limites.edad" inputmode="numeric" pattern="[0-9]*" placeholder="1 a 120">
+          @if (errores['edad']) { <small class="text-danger">{{ errores['edad'] }}</small> }
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Género</label>
+          <select class="form-select" name="genero" [(ngModel)]="form.genero" (change)="validarEnVivo()" required>
+            <option value="">Seleccione</option><option>Femenino</option><option>Masculino</option><option>Otro</option><option>No especifica</option>
+          </select>
+          @if (errores['genero']) { <small class="text-danger">{{ errores['genero'] }}</small> }
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Teléfono</label>
+          <input class="form-control" name="telefono" [(ngModel)]="form.telefono" (input)="sanitizarCampo('telefono', $any($event.target).value)" required [maxlength]="limites.telefono" inputmode="numeric" pattern="9[0-9]{8}" placeholder="9 dígitos, empieza con 9">
+          @if (errores['telefono']) { <small class="text-danger">{{ errores['telefono'] }}</small> }
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Correo electrónico Gmail</label>
+          <input type="email" class="form-control" name="correo" [(ngModel)]="form.correo" (input)="sanitizarCampo('correo', $any($event.target).value)" required [maxlength]="limites.correo" placeholder="usuario@gmail.com">
+          @if (errores['correo']) { <small class="text-danger">{{ errores['correo'] }}</small> }
+        </div>
+      </div>
+
+      <h5 class="subtitulo-form">Información médica</h5>
+      <div class="row g-3 mb-3">
+        <div class="col-md-3">
+          <label class="form-label">Tipo de sangre</label>
+          <select class="form-select" name="tipoSangre" [(ngModel)]="form.tipoSangre" (change)="validarEnVivo()" required>
+            <option value="">Seleccione</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+          @if (errores['tipoSangre']) { <small class="text-danger">{{ errores['tipoSangre'] }}</small> }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Seguro médico</label>
+          <select class="form-select" name="seguro" [(ngModel)]="form.seguro" (change)="validarEnVivo()" required>
+            <option value="">Seleccione</option><option>SIS</option><option>EsSalud</option><option>Privado</option><option>Sin seguro</option>
+          </select>
+          @if (errores['seguro']) { <small class="text-danger">{{ errores['seguro'] }}</small> }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Prioridad</label>
+          <select class="form-select" name="prioridad" [(ngModel)]="form.prioridad" (change)="validarEnVivo()" required>
+            <option value="">Seleccione</option><option>Normal</option><option>Preferente</option><option>Urgente</option>
+          </select>
+          @if (errores['prioridad']) { <small class="text-danger">{{ errores['prioridad'] }}</small> }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Estado</label>
+          <select class="form-select" name="estado" [(ngModel)]="form.estado" (change)="validarEnVivo()" required>
+            <option>Pendiente</option><option>Confirmada</option><option>En atención</option><option>Atendida</option><option>Cancelada</option>
+          </select>
+          @if (errores['estado']) { <small class="text-danger">{{ errores['estado'] }}</small> }
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Alergias</label>
+          <input class="form-control" name="alergias" [(ngModel)]="form.alergias" (input)="sanitizarCampo('alergias', $any($event.target).value)" [maxlength]="limites.alergias" placeholder="Ninguna">
+          <small class="text-muted">Máximo {{ limites.alergias }} caracteres. No acepta símbolos como ?, &#64;, # o $.</small>
+          @if (errores['alergias']) { <br><small class="text-danger">{{ errores['alergias'] }}</small> }
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Antecedentes</label>
+          <input class="form-control" name="antecedentes" [(ngModel)]="form.antecedentes" (input)="sanitizarCampo('antecedentes', $any($event.target).value)" [maxlength]="limites.antecedentes" placeholder="Ninguno">
+          <small class="text-muted">Máximo {{ limites.antecedentes }} caracteres. No acepta símbolos como ?, &#64;, # o $.</small>
+          @if (errores['antecedentes']) { <br><small class="text-danger">{{ errores['antecedentes'] }}</small> }
+        </div>
+      </div>
+
+      <h5 class="subtitulo-form">Cita y contacto de emergencia</h5>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <label class="form-label">Especialidad</label>
+          <select class="form-select" name="especialidad" [(ngModel)]="form.especialidad" (change)="actualizarMedicos()" required>
+            <option value="">Seleccione</option>
+            @for (especialidad of especialidades; track especialidad) { <option [value]="especialidad">{{ especialidad }}</option> }
+          </select>
+          @if (errores['especialidad']) { <small class="text-danger">{{ errores['especialidad'] }}</small> }
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Médico</label>
+          <select class="form-select" name="medico" [(ngModel)]="form.medico" (change)="validarEnVivo()" required>
+            <option value="">Seleccione</option>
+            @for (medico of medicosDisponibles; track medico) { <option [value]="medico">{{ medico }}</option> }
+          </select>
+          @if (errores['medico']) { <small class="text-danger">{{ errores['medico'] }}</small> }
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-control" name="fecha" [(ngModel)]="form.fecha" (change)="validarEnVivo()" [min]="fechaMinima" required>
+          @if (errores['fecha']) { <small class="text-danger">{{ errores['fecha'] }}</small> }
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Hora</label>
+          <input type="time" class="form-control" name="hora" [(ngModel)]="form.hora" (change)="validarEnVivo()" min="07:00" max="20:00" required>
+          @if (errores['hora']) { <small class="text-danger">{{ errores['hora'] }}</small> }
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Contacto de emergencia</label>
+          <input class="form-control" name="contactoEmergencia" [(ngModel)]="form.contactoEmergencia" (input)="sanitizarCampo('contactoEmergencia', $any($event.target).value)" required [maxlength]="limites.contactoEmergencia" placeholder="Nombre del contacto">
+          @if (errores['contactoEmergencia']) { <small class="text-danger">{{ errores['contactoEmergencia'] }}</small> }
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Teléfono de emergencia</label>
+          <input class="form-control" name="telefonoEmergencia" [(ngModel)]="form.telefonoEmergencia" (input)="sanitizarCampo('telefonoEmergencia', $any($event.target).value)" required [maxlength]="limites.telefonoEmergencia" inputmode="numeric" pattern="9[0-9]{8}" placeholder="9 dígitos, empieza con 9">
+          @if (errores['telefonoEmergencia']) { <small class="text-danger">{{ errores['telefonoEmergencia'] }}</small> }
+        </div>
+        <div class="col-12">
+          <label class="form-label">Motivo, síntomas u observaciones</label>
+          <textarea class="form-control" rows="4" name="motivo" [(ngModel)]="form.motivo" (input)="sanitizarCampo('motivo', $any($event.target).value)" required minlength="10" [maxlength]="limites.motivo" placeholder="Describa el motivo de la cita"></textarea>
+          <small class="text-muted">Máximo {{ limites.motivo }} caracteres. No acepta símbolos como ?, &#64;, # o $.</small>
+          @if (errores['motivo']) { <br><small class="text-danger">{{ errores['motivo'] }}</small> }
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit" [disabled]="guardando">{{ guardando ? 'Guardando...' : (idEdicion ? 'Actualizar registro' : 'Registrar paciente') }}</button>
+        <button class="btn btn-outline-secondary" type="button" (click)="limpiar()" [disabled]="guardando">Limpiar</button>
+      </div>
+    </form>
+  </div>
+</section>

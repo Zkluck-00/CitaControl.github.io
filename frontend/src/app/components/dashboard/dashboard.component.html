@@ -1,0 +1,34 @@
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card resumen-card shadow-sm"><div class="card-body"><span class="text-muted">Pacientes</span><h3>{{ resumen().total }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card resumen-card shadow-sm"><div class="card-body"><span class="text-muted">Pendientes</span><h3>{{ resumen().pendientes }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card resumen-card shadow-sm"><div class="card-body"><span class="text-muted">Urgentes</span><h3>{{ resumen().urgentes }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card resumen-card shadow-sm"><div class="card-body"><span class="text-muted">Atendidos</span><h3>{{ resumen().atendidos }}</h3></div></div></div>
+</div>
+
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h4">Últimos registros</h2>
+    <p class="text-muted">Vista rápida de las citas registradas recientemente.</p>
+
+    @if (recientes().length === 0) {
+      <div class="alert alert-info">Aún no hay pacientes registrados.</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Paciente</th><th>DNI</th><th>Especialidad</th><th>Fecha</th><th>Estado</th></tr></thead>
+          <tbody>
+            @for (registro of recientes(); track registro.id) {
+              <tr>
+                <td>{{ registro.paciente.nombre }}</td>
+                <td>{{ registro.paciente.dni }}</td>
+                <td>{{ registro.especialidad }}</td>
+                <td>{{ registro.fecha }} {{ registro.hora }}</td>
+                <td><span class="badge text-bg-secondary">{{ registro.estado }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>
